@@ -66,20 +66,24 @@ main.layout-dashboard {
 .logo-imagem { height: 110px; object-fit: contain; transition: var(--transicao-padrao); }
 .logo-identidade:hover .logo-imagem {color: var(--cor-primaria); transform: scale(1.05); } /* Reduzi o scale para 1.05 para não distorcer exageradamente */
 .logo-texto {
-    color: var(--cor-escura); /* Cor padrão dos links */
-    font-weight: 100; /* Peso da fonte igual aos links */
-    font-size: 0.95rem; /* Tamanho igual aos links (pode mudar para 1.1rem se os aumentou antes) */
-    margin-top: 4px;
+    font-size: 0.75rem; /* Reduzido de 0.95rem/1.1rem para ocupar menos espaço */
+    font-weight: 900;
+    color: var(--cor-escura);
+    margin-top: 2px; /* Deixamos um espaço bem pequenininho logo abaixo da logo */
+    margin-left: 0px;
     white-space: nowrap;
     transition: var(--transicao-padrao);
 }
-
+.logo-identidade:hover .logo-texto {
+    color: var(--cor-primaria);
+    font-weight: 700;
+}
 .menu-lista { display: flex; list-style: none; gap: 2rem; }
 .nav-link { 
     text-decoration: none; 
     color: var(--cor-escura); 
     font-weight: 500; 
-    font-size: 1.2rem; 
+    font-size: 1rem; 
     padding: 8px 0; 
     border-bottom: 3px solid transparent; 
     transition: var(--transicao-padrao); 
