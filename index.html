@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início | Terra Nutre BI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="js/main.js" defer></script>
+</head>
+<body class="pagina-inicio">
+
+    <header class="header-fixado" id="mainHeader">
+        <a href="index.html" class="logo-identidade" aria-label="Ir para a página inicial">
+            <img src="img/logo/Terra Nutre H 02.png" alt="Logo Terra Nutre" class="logo-imagem">
+        </a>
+
+        <button class="btn-hamburguer" id="btnMenu" aria-label="Abrir Menu">
+            <span class="linha"></span>
+            <span class="linha"></span>
+            <span class="linha"></span>
+        </button>
+
+        <nav class="nav-principal" id="navPrincipal" aria-label="Navegação Principal">
+            <ul class="menu-lista">
+                <li><a href="index.html" class="nav-link active">Início</a></li>
+                <li><a href="dashboard.html" class="nav-link">Agricultura Familiar</a></li>
+                <li><a href="dashboard_indigena.html" class="nav-link">Agricultura Indígena</a></li>
+                <li><a href="territorios.html" class="nav-link">Territórios</a></li>
+                <li><a href="metodologia.html" class="nav-link">Metodologia</a></li>
+                <li><a href="realizadores.html" class="nav-link">Realizadores</a></li>
+            </ul>
+        </nav>
+         <div class="acoes-header">
+        </div>
+    </header>
+
+    <main class="conteudo-principal">
+        <section id="inicio" class="hero-inicio">
+            <div class="hero-overlay">
+                <div class="hero-conteudo">
+                    <div class="botoes-hero" style="display: flex; gap: 20px; margin-top: 300px; flex-wrap: wrap; justify-content: flex-start;">
+    
+                        <a href="dashboard.html" class="btn-acao" style="background-color: var(--cor-primaria); color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 1.1rem; padding: 15px 30px; border-radius: 8px;">
+                            <i class="fa-solid fa-seedling"></i> Painel Agricultura Familiar
+                        </a>
+                        
+                        <a href="dashboard_indigena.html" class="btn-acao" style="background-color: var(--cor-acento-verde); color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 1.1rem; padding: 15px 30px; border-radius: 8px;">
+                            <i class="fa-solid fa-feather"></i> Painel Agricultura Indígena
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape-fixo">
+        <p>&copy; 2026 Portal de Dados Terra Nutre. Todos os direitos reservados. Criado por: Paulo César Jr.</p>
+    </footer>
+
+</body>
+</html>

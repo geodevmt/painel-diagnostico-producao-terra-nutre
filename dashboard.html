@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Agricultura Familiar | Terra Nutre BI</title>
+    <meta name="description" content="Dashboard interativo de dados da Agricultura Familiar do Projeto Terra Nutre.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="js/main.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+    <header class="header-fixado" id="mainHeader">
+        <a href="index.html" class="logo-identidade" aria-label="Página Inicial">
+            <img src="img/logo/Terra Nutre H 02.png" alt="Logo Projeto Terra Nutre" class="logo-imagem">
+            <span class="logo-texto">Panorama da Agricultura Familiar, Quilombola e Indígena de MT</span>
+        </a>
+        <button class="btn-hamburguer" id="btnMenu" aria-label="Abrir menu"><span class="linha"></span><span class="linha"></span><span class="linha"></span></button>
+        <nav class="nav-principal" id="navPrincipal" aria-label="Navegação Principal">
+            <ul class="menu-lista">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Agricultura Familiar</a></li>
+                <li><a href="dashboard_indigena.html" class="nav-link">Agricultura Indígena</a></li>
+                <li><a href="territorios.html" class="nav-link">Territórios</a></li>
+                <li><a href="metodologia.html" class="nav-link">Metodologia</a></li>
+                <li><a href="realizadores.html" class="nav-link">Realizadores</a></li>
+            </ul>
+        </nav>
+         <div class="acoes-header">
+        </div>
+    </header>
+
+    <main class="layout-dashboard">
+        
+        <aside class="painel-filtros" id="sidebarFiltros">
+            <div class="sidebar-header">
+                <h3><i class="fa-solid fa-filter"></i> Filtros</h3>
+                <button id="btnFecharSidebar" aria-label="Fechar Filtros"><i class="fa-solid fa-times"></i></button>
+            </div>
+            
+            <div class="grupo-filtro"><label>Instituição</label><select id="filtroInstituicao"><option value="">Todas</option><option value="CTA">CTA</option><option value="ICV">ICV</option></select></div>
+            <div class="grupo-filtro"><label>Forma Jurídica</label><select id="filtroJuridica"><option value="">Todas</option><option value="Associação">Associação</option><option value="Cooperativa">Cooperativa</option></select></div>
+            <div class="grupo-filtro"><label>Município</label><input type="text" id="filtroMunicipio" placeholder="Ex: Comodoro"></div>
+            <div class="grupo-filtro"><label>Organização</label><input type="text" id="filtroOrg" placeholder="Ex: COOPERMAF"></div>
+            <button id="btnLimpar" class="btn-acao btn-outline">Limpar Filtros</button>
+        </aside>
+
+        <section class="area-dados">
+            <div class="cabecalho-area-dados">
+                <div>
+                </div>
+                <button id="btnToggleSidebar" class="btn-acao btn-outline"><i class="fa-solid fa-sliders"></i> <span id="textoToggleSidebar">Ocultar Filtros</span></button>
+            </div>
+
+            <div class="kpi-container">
+                <div class="kpi-card borda-escura"><div class="kpi-title">Organizações Mapeadas</div><div class="kpi-value" id="kpi-orgs">--</div></div>
+                <div class="kpi-card borda-azul"><div class="kpi-title">Receita Total</div><div class="kpi-value valor-monetario" id="kpi-receita">--</div></div>
+                <div class="kpi-card borda-verde"><div class="kpi-title">Receita Total PNAE</div><div class="kpi-value valor-monetario" id="kpi-receita-pnae">--</div></div>
+                <div class="kpi-card borda-primaria"><div class="kpi-title">% Média PNAE</div><div class="kpi-value" id="kpi-pnae">--</div></div>
+                <div class="kpi-card borda-laranja"><div class="kpi-title">Sócios</div><div class="kpi-value" id="kpi-familias">--</div></div>
+                <div class="kpi-card borda-rosa"><div class="kpi-title">Mulheres Produtoras</div><div class="kpi-value" id="kpi-mulheres">--</div></div>
+                <div class="kpi-card borda-ciano"><div class="kpi-title">Total de Jovens</div><div class="kpi-value" id="kpi-jovens">--</div></div>
+            </div>
+
+            <div class="painel-abas-container">
+                <div class="abas-navegacao" role="tablist">
+                    <button class="aba-btn ativo" onclick="abrirAba(event, 'aba-perfil')" role="tab"><i class="fa-solid fa-address-card"></i> Visão Geral e Perfil</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-producao')" role="tab"><i class="fa-solid fa-seedling"></i> Base Produtiva</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-sazonalidade')" role="tab"><i class="fa-solid fa-chart-pie"></i> Volume e Sazonalidade</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-logistica')" role="tab"><i class="fa-solid fa-truck"></i> Logística e Operação</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-pnae')" role="tab"><i class="fa-solid fa-store"></i> Mercados e Comercialização</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-gestao')" role="tab"><i class="fa-solid fa-chart-line"></i> Financeiro</button>
+                </div>
+
+                <div id="aba-perfil" class="conteudo-aba ativo" role="tabpanel"></div>
+                <div id="aba-producao" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-sazonalidade" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-logistica" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-pnae" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-gestao" class="conteudo-aba" role="tabpanel"></div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape-fixo">
+        <p>&copy; 2026 Portal de Dados Terra Nutre. Todos os direitos reservados. Criado por: Paulo César Jr.</p>
+    </footer>
+</body>
+</html>

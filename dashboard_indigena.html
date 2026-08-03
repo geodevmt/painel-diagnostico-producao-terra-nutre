@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Agricultura Indígena | Terra Nutre BI</title>
+    <meta name="description" content="Dashboard interativo de dados da Agricultura Indígena do Projeto Terra Nutre.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="js/main.js" defer></script>
+    <script src="js/dashboard_indigena.js" defer></script> 
+</head>
+<body>
+
+    <header class="header-fixado" id="mainHeader">
+        
+        <a href="index.html" class="logo-identidade" aria-label="Ir para a página inicial">
+            <img src="img/logo/Terra Nutre H 02.png" alt="Logo Terra Nutre" class="logo-imagem">
+            <span class="logo-texto">Panorama da Agricultura Familiar, Quilombola e Indígena de MT</span>
+        </a>
+
+        <button class="btn-hamburguer" id="btnMenu" aria-label="Abrir Menu">
+            <span class="linha"></span>
+            <span class="linha"></span>
+            <span class="linha"></span>
+        </button>
+
+        <nav class="nav-principal" id="navPrincipal" aria-label="Navegação Principal">
+            <ul class="menu-lista">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="dashboard.html" class="nav-link">Agricultura Familiar</a></li>
+                <li><a href="dashboard_indigena.html" class="nav-link active">Agricultura Indígena</a></li>
+                <li><a href="territorios.html" class="nav-link">Territórios</a></li>
+                <li><a href="metodologia.html" class="nav-link">Metodologia</a></li>
+                <li><a href="realizadores.html" class="nav-link">Realizadores</a></li>
+            </ul>
+        </nav>
+        <div class="acoes-header">
+        </div>
+    </header>
+
+    <main class="layout-dashboard">
+        
+        <aside class="painel-filtros" id="sidebarFiltros">
+            <div class="sidebar-header">
+                <h3><i class="fa-solid fa-filter"></i> Filtros</h3>
+                <button id="btnFecharSidebar" aria-label="Fechar Filtros"><i class="fa-solid fa-times"></i></button>
+            </div>
+            
+            <div class="grupo-filtro">
+                <label>Instituição</label>
+                <select id="filtroInstituicao"><option value="">Todas</option><option value="CTA">CTA</option><option value="ICV">ICV</option><option value="ISA">ISA</option></select>
+            </div>
+            <div class="grupo-filtro">
+                <label>Povo / Etnia</label>
+                <input type="text" id="filtroPovo" placeholder="Ex: Yudjá">
+            </div>
+            <div class="grupo-filtro">
+                <label>Terra Indígena</label>
+                <input type="text" id="filtroTI" placeholder="Ex: Xingu">
+            </div>
+            <div class="grupo-filtro">
+                <label>Aldeia</label>
+                <input type="text" id="filtroAldeia" placeholder="Ex: Aiha">
+            </div>
+            <button id="btnLimpar" class="btn-acao btn-outline" style="margin-top:10px;">Limpar Filtros</button>
+        </aside>
+
+        <section class="area-dados">
+            <div class="cabecalho-area-dados">
+                <div>
+                </div>
+                <button id="btnToggleSidebar" class="btn-acao btn-outline"><i class="fa-solid fa-sliders"></i> <span id="textoToggleSidebar">Ocultar Filtros</span></button>
+            </div>
+
+            <div class="kpi-container">
+                <div class="kpi-card borda-escura"><div class="kpi-title">Aldeias Mapeadas</div><div class="kpi-value" id="kpi-aldeias">--</div></div>
+                <div class="kpi-card borda-azul"><div class="kpi-title">Terras Indígenas</div><div class="kpi-value" id="kpi-tis">--</div></div>
+                <div class="kpi-card borda-verde"><div class="kpi-title">Povos / Etnias</div><div class="kpi-value" id="kpi-povos">--</div></div>
+                <div class="kpi-card borda-laranja"><div class="kpi-title">Total de Roças</div><div class="kpi-value" id="kpi-rocas">--</div></div>
+                <div class="kpi-card borda-primaria"><div class="kpi-title">Roças Coletivas</div><div class="kpi-value" id="kpi-coletivas">--</div></div>
+                <div class="kpi-card borda-rosa"><div class="kpi-title">Associações Mapeadas</div><div class="kpi-value" id="kpi-assoc">--</div></div>
+            </div>
+
+            <div class="painel-abas-container">
+                <div class="abas-navegacao" role="tablist">
+                    <button class="aba-btn ativo" onclick="abrirAba(event, 'aba-perfil')" role="tab"><i class="fa-solid fa-map-location-dot"></i> Identificação e Território</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-producao')" role="tab"><i class="fa-solid fa-leaf"></i> Base Produtiva</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-sazonalidade')" role="tab"><i class="fa-solid fa-calendar-days"></i> Volume e Sazonalidade</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-ambiente')" role="tab"><i class="fa-solid fa-water"></i> Clima e Ambiente </button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-pnae')" role="tab"><i class="fa-solid fa-store"></i> Mercados e Comercialização</button>
+                    <button class="aba-btn" onclick="abrirAba(event, 'aba-gestao')" role="tab"><i class="fa-solid fa-bullseye"></i> Desafios Organizacionais</button>
+                </div>
+
+                <div id="aba-perfil" class="conteudo-aba ativo" role="tabpanel"></div>
+                <div id="aba-producao" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-sazonalidade" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-ambiente" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-pnae" class="conteudo-aba" role="tabpanel"></div>
+                <div id="aba-gestao" class="conteudo-aba" role="tabpanel"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape-fixo">
+        <p>&copy; 2026 Portal de Dados Terra Nutre. Todos os direitos reservados. Criado por: Paulo César Jr.</p>
+    </footer>
+
+</body>
+</html>

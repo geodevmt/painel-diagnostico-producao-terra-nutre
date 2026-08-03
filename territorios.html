@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Territórios | Terra Nutre BI</title>
+    <meta name="description" content="Mapa georreferenciado das organizações da Agricultura Familiar e Indígena.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="js/main.js" defer></script>
+</head>
+<body style="background-color: var(--cor-fundo-claro); overflow-x: hidden;">
+
+    <header class="header-fixado" id="mainHeader">
+        <a href="index.html" class="logo-identidade" aria-label="Ir para a página inicial">
+            <img src="img/logo/Terra Nutre H 02.png" alt="Logo Terra Nutre" class="logo-imagem">
+            <span class="logo-texto">Panorama da Agricultura Familiar, Quilombola e Indígena de MT</span>
+        </a>
+
+        <button class="btn-hamburguer" id="btnMenu" aria-label="Abrir Menu">
+            <span class="linha"></span>
+            <span class="linha"></span>
+            <span class="linha"></span>
+        </button>
+
+        <nav class="nav-principal" id="navPrincipal" aria-label="Navegação Principal">
+            <ul class="menu-lista">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="dashboard.html" class="nav-link">Agricultura Familiar</a></li>
+                <li><a href="dashboard_indigena.html" class="nav-link">Agricultura Indígena</a></li>
+                <li><a href="territorios.html" class="nav-link active">Territórios</a></li>
+                <li><a href="metodologia.html" class="nav-link">Metodologia</a></li>
+                <li><a href="realizadores.html" class="nav-link">Realizadores</a></li>
+            </ul>
+        </nav>
+
+        <div class="acoes-header">
+        </div>
+    </header>
+
+    <main class="conteudo-principal" style="padding-top: 90px; padding-bottom: 20px; width: 100%; max-width: 100%; padding-left: 25px; padding-right: 25px; box-sizing: border-box; display: flex; flex-direction: column;">
+
+        <div class="bi-card" style="padding: 0; overflow: hidden; border-radius: 12px; width: 100%; height: calc(100vh - 200px); min-height: 650px; box-shadow: var(--sombra-padrao); display: flex; flex-direction: column;">
+            
+            <div class="card-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0; background-color: #f8fafc; display: flex; align-items: center;">
+                <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3 style="margin: 0; font-size: 1.1rem; color: var(--cor-escura); font-weight: 700;">Mapa das Organizações e Territórios</h3>
+            </div>
+
+            <iframe src="mapa_folium.html" style="width: 100%; flex: 1; border: none;"></iframe>
+            
+        </div>
+
+    </main>
+
+    <footer class="rodape-fixo">
+        <p>&copy; 2026 Portal de Dados Terra Nutre. Todos os direitos reservados. Criado por: Paulo César Jr.</p>
+    </footer>
+
+</body>
+</html>

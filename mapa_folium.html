@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>Mapa Terra Nutre</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+        #map { position: absolute; top: 0; bottom: 0; right: 0; left: 0; }
+        
+        /* Estilos dos Tooltips Personalizados */
+        .tooltip-custom {
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            min-width: 250px;
+        }
+        .tooltip-custom h4 { margin: 0 0 8px 0; font-size: 16px; border-bottom: 2px solid; padding-bottom: 5px; }
+        .tooltip-custom p { margin: 4px 0; font-size: 13px; color: #333; }
+        .tooltip-custom p b { color: #555; }
+        
+        /* Cores específicas por segmento */
+        .tema-indigena h4 { color: #d97706; border-color: #d97706; }
+        .tema-familiar h4 { color: #1a73e8; border-color: #1a73e8; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+        // 1. INICIALIZAÇÃO DO MAPA
+        var map = L.map("map", {
+            center: [-13.5, -55.5],
+            zoom: 6,
+            zoomControl: true
+        });
+
+        // 2. CAMADA BASE (GOOGLE SATELLITE)
+        L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+            minZoom: 0, maxZoom: 18, attribution: "Google Maps"
+        }).addTo(map);
+
+        // 3. ÍCONES (EMOJIS COM SOMBRA)
+        var iconeIndigena = L.divIcon({ html: "<div style='font-size: 22px; text-shadow: 2px 2px 4px rgba(0,0,0,0.6);'>🛖</div>", className: "empty" });
+        var iconeFamiliar = L.divIcon({ html: "<div style='font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.6);'>🌱</div>", className: "empty" });
+
+        // 4. DADOS: AGRICULTURA INDÍGENA
+        var dadosIndigena = [
+            { lat: -16.241318, lng: -59.479049, nome: "Aldeia Fazendinha", povo: "Chiquitano", ti: "Portal do Encantado", local: "Vila Bela da Santíssima Trindade-MT", assoc: "Associação Niorch Haukina/APIK" },
+            { lat: -16.233044, lng: -59.416313, nome: "Aldeia Acorizal", povo: "Chiquitano", ti: "Portal do Encantado", local: "Porto Esperidião-MT", assoc: "Associação Niorch Haukina/APIK" },
+            { lat: -10.899898, lng: -57.475080, nome: "Mayrob", povo: "Apiaká", ti: "Apiaká/Kayabi", local: "Juara-MT", assoc: "ACAIM/AINHÃ" },
+            { lat: -10.921011, lng: -57.536161, nome: "Tatuí", povo: "Kayabi (Kawaiweté)", ti: "Apiaká/Kayabi", local: "Juara-MT", assoc: "AINKA" },
+            { lat: -10.883410, lng: -57.554578, nome: "Nova Munduruku", povo: "Munduruku", ti: "Apiaká/Kayabi", local: "Juara-MT", assoc: "Instituto Munduruku" },
+            { lat: -13.537589, lng: -59.806592, nome: "Davi", povo: "Nambikwara", ti: "Nambikwara do Cerrado", local: "Comodoro-MT", assoc: "AJINA" },
+            { lat: -13.201961, lng: -60.136487, nome: "Aldeia Capitão Pedro Mamaindê Central", povo: "Mamaindê", ti: "Lagoa dos Brincos Mamaindê", local: "Comodoro-MT", assoc: "AJOIMA" },
+            { lat: -9.506715,  lng: -54.005643, nome: "Nänsêpotiti", povo: "Panará", ti: "Panará", local: "Altamira-PA", assoc: "IAKIÔ" },
+            { lat: -11.597114, lng: -52.963430, nome: "Ngôsakatxi", povo: "Khisêtjê", ti: "Wawi", local: "Querência-MT", assoc: "AIK/ATIX" },
+            { lat: -11.607705, lng: -52.961415, nome: "Horeusikhrô", povo: "Khisêtjê", ti: "Wawi", local: "Querência-MT", assoc: "AIK/ATIX" },
+            { lat: -11.637399, lng: -52.941484, nome: "Yarumã", povo: "Khisêtjê", ti: "Wawi", local: "Querência-MT", assoc: "AIK/ATIX" },
+            { lat: -12.162576, lng: -53.256030, nome: "Aiha", povo: "Kalapalo", ti: "Parque Indígena do Xingu", local: "Querência-MT", assoc: "AIAK/ATIX" },
+            { lat: -10.604209, lng: -53.048866, nome: "Mupa", povo: "Yudjá", ti: "Capoto/Jarina", local: "São José do Xingu-MT", assoc: "YARIKAYU/ATIX" },
+            { lat: -10.904047, lng: -53.278467, nome: "Lãtu", povo: "Yudjá", ti: "Parque Indígena do Xingu", local: "Marcelândia-MT", assoc: "YARIKAYU/ATIX" },
+            { lat: -10.947849, lng: -53.316336, nome: "Tuba-Tuba", povo: "Yudjá", ti: "Território Indígena do Xingu", local: "Marcelândia-MT", assoc: "YARIKAYU/ATIX" },
+            { lat: -11.854566, lng: -53.093392, nome: "Thyrykhô", povo: "Khisêtjê/Kajkwakhratxi", ti: "Wawi", local: "Querência-MT", assoc: "AIK/AIT/ATIX" },
+            { lat: -11.047943, lng: -53.278056, nome: "Pequizal", povo: "Yudjá", ti: "Território Indígena do Xingu", local: "São Félix do Araguaia-MT", assoc: "YARIKAYU/ATIX" },
+            { lat: -10.960573, lng: -53.327754, nome: "Maidika", povo: "Yudjá", ti: "Território Indígena do Xingu", local: "Marcelândia-MT", assoc: "YARIKAYU/ATIX" },
+            { lat: -10.856951, lng: -53.204027, nome: "Parureda", povo: "Yudjá", ti: "Território Indígena do Xingu", local: "Marcelândia-MT", assoc: "YARIKAYU/ATIX" },
+            { lat: -10.885231, lng: -53.103595, nome: "Awaya", povo: "Yudjá", ti: "Território Indígena do Xingu", local: "São Félix do Araguaia-MT", assoc: "YARIKAYU/ATIX" },
+            { lat: -11.730613, lng: -52.926629, nome: "Khikatxi", povo: "Khisêtjê", ti: "Wawi", local: "Querência-MT", assoc: "AIK/ATIX" },
+            { lat: -11.743513, lng: -53.612656, nome: "Pavuru, Arayo, Moygu", povo: "Ikpeng", ti: "Território Indígena do Xingu", local: "Feliz Natal-MT", assoc: "AIMCI/ATIX" },
+            { lat: -11.857355, lng: -53.594801, nome: "Boa Esperança", povo: "Trumai", ti: "Território Indígena do Xingu", local: "Feliz Natal-MT", assoc: "ATIX" }
+        ];
+
+        // 5. DADOS: AGRICULTURA FAMILIAR
+        var dadosFamiliar = [
+            { lat: -13.659390, lng: -59.786589, nome: "COOPERMAF", local: "Comodoro - MT", formJuridica: "Cooperativa", fundacao: "2010" },
+            { lat: -9.879900,  lng: -55.817780, nome: "COMPASC", local: "Carlinda - MT", formJuridica: "Cooperativa mista", fundacao: "1996" },
+            { lat: -9.632570,  lng: -56.494060, nome: "COOPERVILA", local: "Paranaíta - MT", formJuridica: "Cooperativa singular", fundacao: "2012" },
+            { lat: -9.886343,  lng: -57.751679, nome: "APRAL", local: "Nova Bandeirantes - MT", formJuridica: "Associação", fundacao: "2000" },
+            { lat: -15.457618, lng: -59.900200, nome: "BOCAINA", local: "Vila Bela da Santíssima Trindade - MT", formJuridica: "Associação civil sem fins lucrativos", fundacao: "2002" },
+            { lat: -15.191297, lng: -59.378009, nome: "COOPERVALES", local: "Pontes e Lacerda - MT", formJuridica: "Cooperativa", fundacao: "2023" },
+            { lat: -15.833429, lng: -56.762244, nome: "AGRIVERDE", local: "Poconé - MT", formJuridica: "Associação", fundacao: "2006" },
+            { lat: -10.068760, lng: -56.176560, nome: "COMOV", local: "Alta Floresta - MT", formJuridica: "Cooperativa Mista", fundacao: "1994" },
+            { lat: -15.713572, lng: -56.632900, nome: "APPRCAMP", local: "Nossa Senhora do Livramento - MT", formJuridica: "Associação sem fins lucrativos", fundacao: "1996" },
+            { lat: -16.301961, lng: -58.307203, nome: "ARPEP", local: "Cáceres - MT", formJuridica: "Associação sem fins lucativos", fundacao: "2009" },
+            { lat: -15.361882, lng: -58.298755, nome: "ASPRUVAB", local: "Araputanga - MT", formJuridica: "Associação sem fins lucrativos", fundacao: "1999" },
+            { lat: -15.482312, lng: -58.041742, nome: "ARPA", local: "Mirassol d'Oeste - MT", formJuridica: "Associação sem fins lucrativos", fundacao: "1997" },
+            { lat: -16.091665, lng: -57.197971, nome: "AMAFAP", local: "Área Rural - MT", formJuridica: "Associação sem fins lucrativos", fundacao: "2026" },
+            { lat: -15.786170, lng: -56.363530, nome: "ACORQUIRIM", local: "Nossa Senhora do Livramento - MT", formJuridica: "Associação sem fins lucrativos", fundacao: "1997" }
+        ];
+
+        // 6. FUNÇÃO RENDERIZAR INDÍGENAS
+        dadosIndigena.forEach(function(item) {
+            let tooltipHTML = `
+                <div class="tooltip-custom tema-indigena">
+                    <h4>🛖 ${item.nome}</h4>
+                    <p><b>🪶 Povo:</b> ${item.povo}</p>
+                    <p><b>🏹 Terra Indígena:</b> ${item.ti}</p>
+                    <p><b>📍 Local:</b> ${item.local}</p>
+                    <p><b>🛖 Associação:</b> ${item.assoc}</p>
+                </div>
+            `;
+            L.marker([item.lat, item.lng], {icon: iconeIndigena})
+             .bindTooltip(tooltipHTML, { sticky: true, className: 'leaflet-tooltip-own' })
+             .addTo(map);
+        });
+
+        // 7. FUNÇÃO RENDERIZAR FAMILIAR
+        dadosFamiliar.forEach(function(item) {
+            let tooltipHTML = `
+                <div class="tooltip-custom tema-familiar">
+                    <h4>🌱 ${item.nome}</h4>
+                    <p><b>📍 Sede:</b> ${item.local}</p>
+                    <p><b>⚖️ Forma Jurídica:</b> ${item.formJuridica}</p>
+                    <p><b>📅 Fundação:</b> ${item.fundacao}</p>
+                </div>
+            `;
+            L.marker([item.lat, item.lng], {icon: iconeFamiliar})
+             .bindTooltip(tooltipHTML, { sticky: true, className: 'leaflet-tooltip-own' })
+             .addTo(map);
+        });
+
+        // 8. CORREÇÃO DE ESTILO NATIVO DO TOOLTIP LEAFLET (Remove fundo branco padrão)
+        var css = '.leaflet-tooltip-own { background: transparent; border: none; box-shadow: none; padding: 0; }',
+            head = document.head || document.getElementsByTagName('head')[0],
+            style = document.createElement('style');
+        style.type = 'text/css';
+        if (style.styleSheet){ style.styleSheet.cssText = css; } else { style.appendChild(document.createTextNode(css)); }
+        head.appendChild(style);
+
+        /* =========================================================================
+           9. DESENHOS DE FRONTEIRA E MUNICÍPIOS (GEOJSON)
+           COLE AQUI as variáveis geo_json... do seu código original caso queira
+           manter as fronteiras desenhadas do Mato Grosso ou áreas específicas.
+        ========================================================================= */
+        // Os links dos dados que você encontrou:
+        var url_estado = 'https://raw.githubusercontent.com/giuliano-macedo/geodata-br-states/main/geojson/br_states/br_mt.json';
+        var url_municipios = 'https://raw.githubusercontent.com/tbrugz/geodata-br/master/geojson/geojs-51-mun.json';
+
+        // Estilo visual da fronteira do Estado
+        var estiloEstado = {
+            "color": "#047857",     /* Verde Escuro */
+            "weight": 3,            /* Espessura */
+            "dashArray": "5, 5",    /* Tracejado */
+            "fillOpacity": 0        /* Transparente no meio */
+        };
+
+        // Vai buscar o ficheiro do Estado à internet e desenha no mapa!
+        $.getJSON(url_estado, function(data) {
+            L.geoJSON(data, {
+                style: estiloEstado
+            }).addTo(map);
+        });
+
+        /* limites municípios: 
+        */
+        var estiloMunicipios = {
+            "color": "#64748b",     // Cinza
+            "weight": 0.5,          // Muito fininho
+            "fillOpacity": 0
+        };
+        $.getJSON(url_municipios, function(data) {
+            L.geoJSON(data, {
+                style: estiloMunicipios
+            }).addTo(map);
+        });
+
+    </script>
+</body>
+</html>
