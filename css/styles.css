@@ -67,7 +67,7 @@ main.layout-dashboard {
 .logo-identidade:hover .logo-imagem {color: var(--cor-primaria); transform: scale(1.05); } /* Reduzi o scale para 1.05 para não distorcer exageradamente */
 .logo-texto {
     color: var(--cor-escura); /* Cor padrão dos links */
-    font-weight: 500; /* Peso da fonte igual aos links */
+    font-weight: 100; /* Peso da fonte igual aos links */
     font-size: 0.95rem; /* Tamanho igual aos links (pode mudar para 1.1rem se os aumentou antes) */
     margin-top: 4px;
     white-space: nowrap;
