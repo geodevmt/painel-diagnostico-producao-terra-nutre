@@ -238,7 +238,7 @@
             "Associação": "AIAK/ATIX",
             "Município": "Querência",
             "UF": "MT",
-            "TI": "Parque Indígena do Xingu",
+            "TI": "Território Indígena do Xingu",
             "Aldeia": "Aiha",
             "Povo": "Kalapalo"
         },
@@ -258,7 +258,7 @@
             "Associação": "YARIKAYU/ATIX",
             "Município": "Marcelândia",
             "UF": "MT",
-            "TI": "Parque Indígena do Xingu",
+            "TI": "Território Indígena do Xingu",
             "Aldeia": "Lãtu",
             "Povo": "Yudjá"
         },
@@ -434,7 +434,7 @@
             "Povo": "Khisêtjê",
             "Dependencia de Ciclos Naturais - Produção": "Depende da chuva",
             "Existe Etnomapa?": "Não existe",
-            "Existe Calendário de Sazonalidade Produtiva?": "Nos baseamos no ciclo da chuva"
+            "Existe Calendário de Sazonalidade Produtiva?": "Nós plantamos conforme o ciclo da chuva e colhemos as frutas quando elas estão dando no pé. Na época da chuva fica muito ruim de peixe e quando fica bem seco é a melhor época. Caçamos o ano todo, mas os animais gostam de chegar na época das frutas."
         },
         {
             "Terra Indigena": "Wawi",
@@ -450,7 +450,7 @@
             "Povo": "Khisêtjê",
             "Dependencia de Ciclos Naturais - Produção": "Aqui nós plantamos quando chove.",
             "Existe Etnomapa?": "N/I",
-            "Existe Calendário de Sazonalidade Produtiva?": "Não, plantamos conforme a chuva."
+            "Existe Calendário de Sazonalidade Produtiva?": "Quando está seco, os animais chegam perto da água. Na epoca da chuva, eles vão atrás das frutas. Para plantar, nós esperamos a chuva."
         },
         {
             "Terra Indigena": "Parque Indígena do Xingu",
@@ -458,7 +458,7 @@
             "Povo": "Kalapalo",
             "Dependencia de Ciclos Naturais - Produção": "Esperamos a chuva para plantar.",
             "Existe Etnomapa?": "Não.",
-            "Existe Calendário de Sazonalidade Produtiva?": "O nosso plantio acompanha a chuva."
+            "Existe Calendário de Sazonalidade Produtiva?": "O nosso plantio acompanha a chuva. Quando o rio seca fica bom para pescar e para pegar ovo de tracajá na praia."
         },
         {
             "Terra Indigena": "Capoto/Jarina",
